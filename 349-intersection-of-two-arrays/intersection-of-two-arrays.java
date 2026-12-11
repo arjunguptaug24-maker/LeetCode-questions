@@ -1,27 +1,23 @@
 import java.util.*;
 class Solution {
     public int[] intersection(int[] nums1, int[] nums2) {
-        if (nums1.length > nums2.length) {
-    return intersection(nums2, nums1);   // swap so nums1 is the shorter one
-}
+        ArrayList<Integer> list = new ArrayList<>();
         HashSet<Integer> set = new HashSet<>();
-        for(int i = 0 ; i<nums1.length ; i++){
-            set.add(nums1[i]);
+        for(int i: nums1){
+            set.add(i);
         }
-       ArrayList<Integer> list = new ArrayList<>();
-        int index = 0 ;
-        for(int i = 0 ; i<nums2.length ; i++){
-            if(set.contains(nums2[i])){
-                list.add(nums2[i]);
-                set.remove(nums2[i]);
+        for(int j : nums2){
+            if(set.contains(j)){
+                list.add(j);
+                set.remove(j);
+                
             }
-            
         }
-        int ans[] = new int[list.size()];
-        for(int i = 0 ; i<list.size() ; i++){
-            ans[i] = list.get(i);
-        }
-        return ans;
+        return list.stream().mapToInt(Integer::intValue).toArray();
+
+
+        
+
         
     }
 }
